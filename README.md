@@ -3,6 +3,24 @@
 Application demo skeleton for the Open Science Foundation open call
 **"Verifiable privacy for digital health twins"** (2026/27), line **04 Sharing**.
 
+**One-minute video** (synthetic demo running):
+https://youtu.be/nCcT3ebZEsA
+
+## Why this is not de-identification, differential privacy, or encryption
+
+- **De-identification** removes identifiers from single records; it cannot see
+  leakage that lives in paraphrase wording and in combinations across
+  repeated releases.
+- **Differential privacy** bounds statistical queries over datasets, not
+  semantic claims in clinician-written text sent to a known recipient.
+- **Encryption** protects data in transit and at rest, not information
+  revealed by content the recipient is meant to read.
+
+The gap is cumulative, recipient-relative disclosure: what each approved
+report adds beyond what that recipient already knows. This project measures
+and bounds that, in a ledger held by the patient and re-runnable by anyone
+on the released reports — verifiable by the data subject.
+
 ## Research question
 
 > When a rehabilitation health twin repeatedly releases clinician-approved
@@ -51,6 +69,19 @@ python3 demo.py
 
 Optional: `python3 demo.py --write-benchmark` regenerates the CC0 benchmark
 sample in `data/`. Smoke tests: `python3 -m unittest discover -s tests`.
+
+## Demo output (synthetic parameters, not evidence)
+
+60 synthetic twins, 6 report releases each, seed `20261212`:
+
+| Recipient | Inference accuracy, per-report review → ledger-guided | Completeness proxy | Mean cumulative leakage |
+|---|---|---|---|
+| New clinician | 91.2% → 82.5% | 81.0% | 10.68 → 5.82 |
+| Insurer | 85.8% → 77.1% | 82.3% | 6.47 → 3.37 |
+| Patient | 100.0% → 100.0% | 100.0% | 0.00 |
+
+These numbers illustrate the mechanism only. They do not test the
+proposal's pre-registered claim; see "Honest scope" below.
 
 ## Honest scope: this is a skeleton, not the research
 
